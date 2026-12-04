@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Roadmap belajar Cloud Security Fundamentals untuk AWS, Azure, dan Google Cloud." />
+  <title>CSF Roadmap — Cloud Security Fundamentals</title>
+  <style>
+    :root {
+      --bg: #07111f;
+      --panel: #0d1b2e;
+      --panel-2: #12243b;
+      --line: rgba(157, 190, 226, .18);
+      --text: #eaf2ff;
+      --muted: #9cb1ca;
+      --cyan: #5eead4;
+      --blue: #60a5fa;
+      --violet: #a78bfa;
+      --amber: #fbbf24;
+      --green: #34d399;
+      --red: #fb7185;
+      --shadow: 0 18px 50px rgba(0,0,0,.25);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 10% 0%, rgba(96,165,250,.16), transparent 34rem),
+        radial-gradient(circle at 90% 10%, rgba(167,139,250,.12), transparent 30rem),
+        var(--bg);
+      font: 16px/1.65 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    a { color: inherit; }
+    .container { width: min(1120px, calc(100% - 32px)); margin: auto; }
+    header { padding: 72px 0 42px; }
+    .eyebrow { color: var(--cyan); font-weight: 800; letter-spacing: .12em; text-transform: uppercase; font-size: .78rem; }
+    h1 { margin: 10px 0 14px; font-size: clamp(2.4rem, 6vw, 5rem); line-height: 1.02; letter-spacing: -.06em; max-width: 850px; }
+    .lead { color: var(--muted); max-width: 780px; font-size: 1.08rem; }
+    .actions { display:flex; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
+    .btn { border: 1px solid var(--line); background: rgba(255,255,255,.05); color: var(--text); border-radius: 12px; padding: 11px 16px; text-decoration: none; cursor: pointer; font: inherit; }
+    .btn.primary { background: linear-gradient(135deg, var(--blue), var(--violet)); border: 0; color: #07111f; font-weight: 800; }
+    section { padding: 30px 0; }
+    .section-title { display:flex; justify-content:space-between; align-items:end; gap: 20px; margin-bottom: 18px; }
+    h2 { margin: 0; font-size: 1.75rem; letter-spacing: -.03em; }
+    h3 { margin: 0 0 8px; font-size: 1.15rem; }
+    .muted { color: var(--muted); }
+    .grid { display:grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
+    .card { background: linear-gradient(145deg, rgba(18,36,59,.94), rgba(13,27,46,.94)); border: 1px solid var(--line); border-radius: 18px; padding: 22px; box-shadow: var(--shadow); }
+    .span-4 { grid-column: span 4; } .span-6 { grid-column: span 6; } .span-8 { grid-column: span 8; } .span-12 { grid-column: span 12; }
+    .stats { display:grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 28px 0 12px; }
+    .stat { padding: 16px; border:1px solid var(--line); border-radius: 14px; background: rgba(255,255,255,.035); }
+    .stat strong { display:block; font-size:1.55rem; color: var(--cyan); }
+    .stat span { color: var(--muted); font-size:.9rem; }
+    .roadmap { position:relative; display:grid; gap: 16px; }
+    .roadmap::before { content:""; position:absolute; left: 26px; top: 24px; bottom: 24px; width: 2px; background: linear-gradient(var(--blue), var(--violet), var(--cyan)); opacity:.55; }
+    .step { position:relative; display:grid; grid-template-columns: 54px 1fr; gap: 16px; }
+    .num { width: 54px; height:54px; display:grid; place-items:center; border-radius:50%; background: linear-gradient(135deg, var(--blue), var(--violet)); color:#07111f; font-weight:900; z-index:1; }
+    .step .card { min-height: 150px; }
+    .tag { display:inline-block; padding: 3px 9px; border-radius: 999px; background: rgba(94,234,212,.1); border: 1px solid rgba(94,234,212,.25); color: var(--cyan); font-size:.78rem; font-weight: 800; margin: 3px 4px 3px 0; }
+    ul { padding-left: 20px; margin: 10px 0 0; } li { margin: 5px 0; }
+    code { color: #c4b5fd; background: rgba(0,0,0,.25); padding: 2px 6px; border-radius: 6px; font-size: .92em; }
+    .compare { overflow-x:auto; }
+    table { width:100%; border-collapse: collapse; min-width: 720px; }
+    th, td { text-align:left; padding: 14px; border-bottom: 1px solid var(--line); vertical-align:top; }
+    th { color: var(--cyan); font-size:.84rem; text-transform:uppercase; letter-spacing:.06em; }
+    .callout { border-left: 4px solid var(--amber); background: rgba(251,191,36,.08); padding: 16px 18px; border-radius: 0 12px 12px 0; }
+    .case { margin-top: 16px; padding: 15px 17px; border: 1px solid rgba(167,139,250,.28); border-radius: 12px; background: rgba(167,139,250,.08); }
+    .case strong { color: #c4b5fd; }
+    .quiz-question { border-top: 1px solid var(--line); padding: 18px 0; }
+    .quiz-question:first-child { border-top: 0; padding-top: 0; }
+    .quiz-question p { margin: 0 0 10px; font-weight: 700; }
+    .option { display:block; padding: 9px 11px; margin: 7px 0; border: 1px solid var(--line); border-radius: 10px; cursor:pointer; color: var(--muted); }
+    .option:hover { border-color: var(--blue); color: var(--text); }
+    .option input { accent-color: var(--cyan); margin-right: 8px; }
+    #quiz-result { display:none; margin-top:18px; padding:16px; border-radius:12px; background:rgba(52,211,153,.1); border:1px solid rgba(52,211,153,.35); }
+    footer { padding: 42px 0 65px; color: var(--muted); text-align:center; }
+    @media (max-width: 760px) {
+      header { padding-top: 45px; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .span-4, .span-6, .span-8 { grid-column: span 12; }
+      .section-title { display:block; }
+      .roadmap::before { left: 21px; }
+      .step { grid-template-columns: 44px 1fr; gap: 12px; }
+      .num { width:44px; height:44px; }
+    }
+    @media print {
+      body { background:#fff; color:#111; } .card, .stat { box-shadow:none; border:1px solid #ccc; background:#fff; }
+      .muted, footer { color:#555; } .actions { display:none; } .tag { color:#075e54; border-color:#aaa; background:#eee; }
+    }
+  </style>
+</head>
+<body>
+  <header class="container">
+    <div class="eyebrow">CyberWarFare Labs · CSF</div>
+    <h1>Cloud Security Fundamentals Roadmap</h1>
+    <p class="lead">Panduan singkat dan mudah dipahami untuk mempelajari keamanan cloud dari sisi defender maupun attacker di AWS, Microsoft Azure, dan Google Cloud.</p>
+    <div class="actions">
+      <a class="btn primary" href="#roadmap">Mulai roadmap</a>
+      <button class="btn" onclick="window.print()">Cetak / simpan PDF</button>
+    </div>
+    <div class="stats">
+      <div class="stat"><strong>4</strong><span>modul utama</span></div>
+      <div class="stat"><strong>3</strong><span>platform cloud</span></div>
+      <div class="stat"><strong>IAM</strong><span>fondasi terpenting</span></div>
+      <div class="stat"><strong>100%</strong><span>target quiz</span></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="roadmap">
+      <div class="section-title"><div><div class="eyebrow">Step by step</div><h2>Roadmap belajarnya</h2></div><span class="muted">Ikuti dari atas ke bawah</span></div>
+      <div class="roadmap">
+        <div class="step"><div class="num">01</div><article class="card"><h3>Fondasi cloud & security</h3><p class="muted">Cloud bukan berarti semua keamanan otomatis diurus provider. Keamanan dibagi sesuai jenis layanan.</p><span class="tag">Shared Responsibility</span><span class="tag">Least Privilege</span><span class="tag">Zero Trust</span><span class="tag">Defense in Depth</span><ul><li><b>IaaS</b> memberi kontrol besar ke customer; <b>PaaS</b> mengurangi urusan server; <b>SaaS</b> paling banyak dikelola provider.</li><li>Provider menjaga data center, hardware, dan jaringan dasar. Customer menjaga identity, konfigurasi, data, dan aplikasi.</li><li><b>Least privilege</b> berarti user hanya mendapat permission yang dibutuhkan. <b>Defense in depth</b> berarti memakai beberapa lapisan kontrol, bukan satu pengaman saja.</li></ul><div class="case"><strong>Analogi:</strong> provider adalah pemilik gedung apartemen yang menjaga gedung dan lift. Customer tetap harus mengunci pintu unit, mengatur siapa yang memegang kunci, dan menjaga barang di dalamnya.</div><p><b>Intinya:</b> kalau soal menanyakan pembagian keamanan provider dan customer, jawabannya adalah <i>Shared Responsibility Model</i>.</p></article></div>
+        <div class="step"><div class="num">02</div><article class="card"><h3>Identity & Access Management</h3><p class="muted">IAM mengatur tiga hal: siapa identitasnya, bagaimana membuktikannya, dan apa yang boleh dilakukan.</p><span class="tag">Authentication</span><span class="tag">Authorization</span><span class="tag">Policy</span><span class="tag">Token</span><ul><li><b>Authentication</b> membuktikan siapa user/service-nya; <b>authorization</b> menentukan aksinya.</li><li><b>Policy</b> menjawab “boleh melakukan apa?”, sedangkan <b>trust policy</b> menjawab “siapa boleh memakai role?”.</li><li>Waspadai wildcard <code>*</code>, permission admin, token terlalu lama, dan role yang dapat diasumsikan terlalu banyak principal.</li><li>Privilege escalation terjadi saat akses kecil dapat dipakai untuk memperoleh akses yang lebih tinggi.</li></ul><div class="case"><strong>Studi kasus:</strong> pegawai baru hanya perlu membaca laporan. Kalau dia diberi kunci master kantor karena “lebih praktis”, satu akun bocor bisa membuka semua ruangan. Itulah risiko permission berlebihan.</div><p><b>Intinya:</b> role dengan permission administrator tidak selalu bisa dipakai semua orang—trust policy menentukan siapa yang boleh mengasumsikannya.</p></article></div>
+        <div class="step"><div class="num">03</div><article class="card"><h3>AWS Security Fundamentals</h3><p class="muted">AWS banyak menggunakan IAM policy berbentuk JSON untuk mengatur action terhadap resource.</p><ul><li><b>IAM user/group/role:</b> user biasanya identitas manusia, role dipakai sementara oleh user, service, atau workload.</li><li><code>aws sts get-caller-identity</code> menampilkan account ID dan identity dari credential yang sedang aktif.</li><li>Policy <code>"Action": "s3:*", "Resource": "*"</code> berarti seluruh action S3 pada semua resource yang tercakup—bukan read-only.</li><li>EC2 dapat memperoleh temporary credential dari metadata service. IMDSv2 menggunakan request token di <code>169.254.169.254/latest/api/token</code>.</li><li><code>iam:AttachUserPolicy</code> berbahaya karena dapat dipakai untuk menempelkan policy tambahan ke user bila tidak dibatasi.</li></ul><div class="case"><strong>Studi kasus:</strong> aplikasi di EC2 cuma perlu membaca satu bucket laporan, tetapi role-nya diberi <code>s3:*</code> ke semua bucket. Jika server ditembus, attacker berpotensi membaca, mengubah, atau menghapus data lebih luas.</div><p><b>Intinya:</b> Pacu membantu assessment AWS; defender perlu mengaudit perubahan IAM, akses S3, AssumeRole, dan credential yang tidak biasa.</p></article></div>
+        <div class="step"><div class="num">04</div><article class="card"><h3>Microsoft Azure Security Fundamentals</h3><p class="muted">Azure memisahkan identity di Entra ID dari pengelolaan resource melalui Azure Resource Manager dan RBAC.</p><ul><li><code>az account show</code> menampilkan subscription, tenant, dan account yang sedang aktif.</li><li><b>Owner</b> pada subscription dapat mengelola resource dan memberikan Azure RBAC role. Ini jauh lebih kuat daripada Reader.</li><li><code>User.Read.All</code> sebagai application permission dapat membaca profil user organisasi setelah admin consent.</li><li>Managed identity memungkinkan VM meminta token tanpa menyimpan secret aplikasi. Endpoint token yang umum adalah <code>http://169.254.169.254/metadata/identity/oauth2/token</code>.</li><li>Bedakan Graph API untuk identity/directory dengan ARM API untuk resource Azure.</li></ul><div class="case"><strong>Analogi:</strong> Entra ID adalah meja resepsionis yang memeriksa identitas dan kartu akses. Azure RBAC adalah aturan pintu: kartu Reader hanya boleh melihat, sedangkan Owner bisa mengubah ruangan sekaligus membuat kartu baru.</div><p><b>Intinya:</b> RoadTools memetakan object dan permission Entra ID; defender perlu memantau consent aplikasi dan role assignment.</p></article></div>
+        <div class="step"><div class="num">05</div><article class="card"><h3>Google Cloud Security Fundamentals</h3><p class="muted">Di GCP, permission diberikan melalui role lalu ditempelkan ke principal lewat IAM policy binding.</p><ul><li><code>gcloud projects describe PROJECT_ID</code> melihat detail project, sedangkan <code>gcloud projects get-iam-policy PROJECT_ID</code> melihat binding IAM.</li><li><code>roles/iam.serviceAccountUser</code> berkaitan dengan <code>iam.serviceAccounts.actAs</code>: principal dapat memasang atau bertindak sebagai service account dalam workflow yang didukung.</li><li><code>roles/iam.serviceAccountTokenCreator</code> memungkinkan pembuatan access token dan credential lain yang didukung, sesuai permission role.</li><li>VM dapat mengambil informasi service account dari metadata server, misalnya endpoint email default service account.</li><li>IAM GCP bersifat <b>additive</b>: permission dari role-role yang diberikan dijumlahkan, bukan saling mengurangi.</li></ul><div class="case"><strong>Studi kasus:</strong> seorang developer boleh menjalankan VM sebagai service account produksi. Walau dia tidak memegang password service account, kemampuan <code>actAs</code> bisa membuat workload berjalan dengan hak akses produksi.</div><p><b>Intinya:</b> bedakan “boleh actAs service account” dengan “boleh membuat token service account”—keduanya bukan hal yang sama.</p></article></div>
+        <div class="step"><div class="num">06</div><article class="card"><h3>Logging & detection</h3><p class="muted">Logging menjawab pertanyaan: siapa melakukan apa, kapan, dari mana, dan terhadap resource apa.</p><span class="tag">CloudTrail</span><span class="tag">Azure Activity Logs</span><span class="tag">GCP Audit Logs</span><ul><li>Centralize log ke SIEM agar aktivitas tidak tersebar dan tidak mudah dihapus atau disembunyikan.</li><li>Deteksi perubahan IAM/RBAC, akses storage publik, pembuatan token, AssumeRole, consent aplikasi, dan pemakaian role sensitif.</li><li>Storage dan secret juga harus diaudit: S3, Azure Storage, GCS, KMS, Key Vault, dan Secret Manager.</li></ul><div class="case"><strong>Analogi:</strong> log adalah CCTV dan buku tamu cloud. IAM memberi kunci, sedangkan log mencatat kunci itu dipakai siapa, kapan, dan ke pintu mana.</div><p><b>Target akhirnya:</b> bisa menjelaskan jalur serangan dan kontrol yang mencegahnya, bukan cuma menghafal command.</p></article></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-title"><div><div class="eyebrow">One-screen summary</div><h2>Perbandingan tiga cloud</h2></div></div>
+      <div class="card compare">
+        <table>
+          <thead><tr><th>Konsep</th><th>AWS</th><th>Azure</th><th>GCP</th></tr></thead>
+          <tbody>
+            <tr><td>Identity / access</td><td>IAM user, group, role, policy</td><td>Entra ID, service principal, managed identity, RBAC</td><td>IAM principal, service account, role, binding</td></tr>
+            <tr><td>Metadata service</td><td>EC2 IMDS</td><td>Azure Instance Metadata Service</td><td>Compute Engine metadata server</td></tr>
+            <tr><td>Powerful permission</td><td><code>iam:AttachUserPolicy</code></td><td>Owner / role assignment</td><td>Service Account Token Creator / broad IAM roles</td></tr>
+            <tr><td>Audit log utama</td><td>CloudTrail</td><td>Activity & Resource Logs</td><td>Cloud Audit Logs</td></tr>
+            <tr><td>Command identitas</td><td><code>aws sts get-caller-identity</code></td><td><code>az account show</code></td><td><code>gcloud projects describe PROJECT_ID</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <div class="grid">
+        <article class="card span-6"><div class="eyebrow">Cara berpikir attacker</div><h2>5 pertanyaan kunci</h2><ol><li>Identity apa yang sedang aktif?</li><li>Permission apa yang dimiliki identity tersebut?</li><li>Apakah ada credential/token yang bisa dicuri?</li><li>Apakah ada jalur privilege escalation?</li><li>Resource apa yang bisa diakses setelah naik privilege?</li></ol></article>
+        <article class="card span-6"><div class="eyebrow">Cara berpikir defender</div><h2>5 kontrol utama</h2><ol><li>Terapkan least privilege dan MFA.</li><li>Batasi lifetime token dan scope permission.</li><li>Jangan gunakan wildcard tanpa alasan jelas.</li><li>Lindungi metadata service dan secret.</li><li>Aktifkan audit logging serta alert ke SIEM.</li></ol></article>
+      </div>
+    </section>
+
+    <section id="quiz">
+      <div class="section-title"><div><div class="eyebrow">Coba pahami, bukan hafal</div><h2>Kuis latihan CSF</h2></div><span class="muted">8 soal · hasil langsung</span></div>
+      <form class="card" id="quizForm">
+        <div class="quiz-question"><p>1. Siapa yang bertanggung jawab atas konfigurasi IAM dan bucket di cloud?</p><label class="option"><input type="radio" name="q1" value="a"> Cloud provider sepenuhnya</label><label class="option"><input type="radio" name="q1" value="b"> Customer sesuai Shared Responsibility Model</label><label class="option"><input type="radio" name="q1" value="c"> ISP</label></div>
+        <div class="quiz-question"><p>2. Policy dengan <code>Action: s3:*</code> dan <code>Resource: *</code> memberikan apa?</p><label class="option"><input type="radio" name="q2" value="a"> Full permission S3 pada resource yang tercakup</label><label class="option"><input type="radio" name="q2" value="b"> Read-only satu bucket</label><label class="option"><input type="radio" name="q2" value="c"> Akses EC2 saja</label></div>
+        <div class="quiz-question"><p>3. Perintah AWS untuk mengetahui account ID dan identity aktif adalah...</p><label class="option"><input type="radio" name="q3" value="a"> <code>aws s3 ls</code></label><label class="option"><input type="radio" name="q3" value="b"> <code>aws iam list-users</code></label><label class="option"><input type="radio" name="q3" value="c"> <code>aws sts get-caller-identity</code></label></div>
+        <div class="quiz-question"><p>4. Apa fungsi trust policy pada AWS role?</p><label class="option"><input type="radio" name="q4" value="a"> Menentukan siapa yang boleh mengasumsikan role</label><label class="option"><input type="radio" name="q4" value="b"> Menghapus bucket</label><label class="option"><input type="radio" name="q4" value="c"> Mengenkripsi semua file</label></div>
+        <div class="quiz-question"><p>5. Role Owner di level Azure subscription paling tepat berarti...</p><label class="option"><input type="radio" name="q5" value="a"> Hanya bisa membaca resource</label><label class="option"><input type="radio" name="q5" value="b"> Bisa mengelola resource dan memberikan role</label><label class="option"><input type="radio" name="q5" value="c"> Hanya bisa melihat billing</label></div>
+        <div class="quiz-question"><p>6. Permission Microsoft Graph untuk membaca profil semua user organisasi adalah...</p><label class="option"><input type="radio" name="q6" value="a"> User.Read</label><label class="option"><input type="radio" name="q6" value="b"> Mail.Send</label><label class="option"><input type="radio" name="q6" value="c"> User.Read.All</label></div>
+        <div class="quiz-question"><p>7. Apa kemampuan utama <code>roles/iam.serviceAccountUser</code> di GCP?</p><label class="option"><input type="radio" name="q7" value="a"> Menghapus semua service account</label><label class="option"><input type="radio" name="q7" value="b"> Bertindak sebagai atau memasang service account melalui <code>iam.serviceAccounts.actAs</code></label><label class="option"><input type="radio" name="q7" value="c"> Membuat project baru otomatis</label></div>
+        <div class="quiz-question"><p>8. Mengapa metadata service perlu dilindungi?</p><label class="option"><input type="radio" name="q8" value="a"> Karena dapat menyediakan credential/token workload</label><label class="option"><input type="radio" name="q8" value="b"> Karena hanya berisi wallpaper VM</label><label class="option"><input type="radio" name="q8" value="c"> Karena menggantikan firewall</label></div>
+        <button class="btn primary" type="submit">Periksa jawaban</button>
+        <div id="quiz-result"></div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="container">Dibuat sebagai catatan belajar pribadi · Cloud Security Fundamentals · Siap dipublish via GitHub Pages</footer>
+  <script>
+    document.getElementById('quizForm').addEventListener('submit', function (event) {
+      event.preventDefault();
+      const answers = { q1: 'b', q2: 'a', q3: 'c', q4: 'a', q5: 'b', q6: 'c', q7: 'b', q8: 'a' };
+      const explanations = {
+        q1: 'Customer mengatur identity, permission, dan konfigurasi resource.',
+        q2: 's3:* mencakup seluruh action S3, sementara Resource * mencakup semua resource yang berlaku.',
+        q3: 'STS get-caller-identity menampilkan identitas dari credential aktif.',
+        q4: 'Permission policy menjawab apa yang boleh dilakukan; trust policy menjawab siapa yang boleh memakai role.',
+        q5: 'Owner memiliki kontrol manajemen penuh termasuk memberi Azure RBAC role.',
+        q6: 'User.Read.All adalah application permission untuk membaca profil user organisasi setelah consent yang sesuai.',
+        q7: 'Service Account User berkaitan dengan permission iam.serviceAccounts.actAs.',
+        q8: 'Metadata service dapat menyediakan temporary credential untuk workload di VM.'
+      };
+      let score = 0;
+      const review = [];
+      Object.keys(answers).forEach((key, index) => {
+        const selected = document.querySelector('input[name="' + key + '"]:checked');
+        if (selected && selected.value === answers[key]) score++;
+        else review.push('<li>Soal ' + (index + 1) + ': ' + explanations[key] + '</li>');
+      });
+      const result = document.getElementById('quiz-result');
+      const percent = Math.round(score / 8 * 100);
+      result.style.display = 'block';
+      result.innerHTML = '<strong>Nilai kamu: ' + score + '/8 (' + percent + '%)</strong>' + (score === 8 ? '<p>Mantap, semua benar.</p>' : '<p>Pelajari ulang bagian ini:</p><ul>' + review.join('') + '</ul>');
+      result.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  </script>
+</body>
+</html>
